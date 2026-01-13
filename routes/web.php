@@ -1,10 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\MessagesController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\CheckMessageLength;
+use App\Http\Controllers\MessagesController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,5 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/user/{id}', [PublicController::class, 'index'])->name('public.index');
 
 require __DIR__.'/auth.php';
