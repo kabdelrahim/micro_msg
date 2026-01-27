@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Message;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,20 +20,26 @@ class UsersController extends Controller
 
         $data['user_id'] = Auth::user()->id;
 
-        $data['timestamp'] = now();
-
         $message = Message::create($data);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('user.wall', Auth::user());
     }
 
-    public function index()
+    public function index(User $user = null)
     {
-        $user = Auth::user();
+        // Si pas d'utilisateur spécifié, utiliser l'utilisateur connecté
+        if (!$user) {
+            $user = Auth::user();
+        }
+        
         $messages = Message::where('user_id', $user->id)
-            ->orderBy('timestamp', 'desc')
+            ->with('user')
+            ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('dashboard', ['messages' => $messages]);
+        return view('dashboard', [
+            'user' => $user,
+            'messages' => $messages
+        ]);
     }
 }

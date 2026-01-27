@@ -8,10 +8,20 @@ use Illuminate\Http\Request;
 
 class PublicController extends Controller
 {
+    public function welcome()
+    {
+        $messages = Message::with('user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('welcome', ['messages' => $messages]);
+    }
+
     public function index(User $user)
     {
         $messages = Message::where('user_id', $user->id)
-            ->orderBy('timestamp', 'desc')
+            ->with('user')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return view('public.index', [

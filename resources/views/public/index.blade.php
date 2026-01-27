@@ -10,7 +10,11 @@
         @foreach ($messages as $message)
         <div>
             <div class="p-6 text-gray-900 dark:text-gray-100">
-                <p class="text-gray-700 dark:text-gray-300">{{ $message->content }}...</p>
+                <div class="mb-2">
+                    <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $message->user->name }}</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400 ml-2">{{ $message->created_at->format('d/m/Y à H:i') }}</span>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300">{{ $message->content }}</p>
             </div>
         </div>
         <hr>
